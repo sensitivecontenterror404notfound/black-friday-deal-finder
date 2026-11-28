@@ -441,8 +441,22 @@ function wireControls() {
 async function boot() {
   window.__shotReady = false;
   try {
-    const response = await fetch('./data/deals.json');
-    deals = await response.json();
+    // The checked deals live in one file per store, exactly as the
+    // researchers wrote them. Load them all, drop the one Shark vacuum
+    // (wal-vac-01) that was set aside when the 47-deal list was settled,
+    // and order by biggest discount first so the list matches the order
+    // the site has always shown.
+    const stores = ['amazon', 'bestbuy', 'newegg', 'target', 'walmart'];
+    const loaded = await Promise.all(
+      stores.map(async (store) => {
+        const response = await fetch(`./data/${store}.json`);
+        return response.json();
+      }),
+    );
+    deals = sortDeals(
+      loaded.flat().filter((deal) => deal.id !== 'wal-vac-01'),
+      'discount',
+    );
   } catch (error) {
     app.innerHTML =
       '<p class="empty">The deal list could not be loaded. Please reload the page.</p>';
