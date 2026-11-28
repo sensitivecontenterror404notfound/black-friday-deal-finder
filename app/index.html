@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Verdict — Black Friday deal finder</title>
+<meta name="description" content="Friday Verdict checks real Black Friday deals at five stores: sale price, usual price, discount and check time for every deal, with search, filters and same-product store comparisons.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">Friday Verdict</a>
+    <p class="tagline">Real Black Friday prices, checked — not just claimed.</p>
+    <nav class="header-nav"><a href="#/">All deals</a><a href="#/compare">Compare stores</a></nav>
+  </div>
+</header>
+
+<div class="stats-bar" id="stats" aria-label="Deal summary"></div>
+
+<section class="controls" aria-label="Search and filter deals">
+  <div class="control search-control">
+    <label for="search">Search</label>
+    <input id="search" type="search" placeholder="Search products, stores…" autocomplete="off">
+  </div>
+  <div class="control">
+    <label for="filter-cat">Category</label>
+    <select id="filter-cat"><option value="">All categories</option></select>
+  </div>
+  <div class="control">
+    <label for="filter-store">Store</label>
+    <select id="filter-store"><option value="">All stores</option></select>
+  </div>
+  <div class="control">
+    <label for="filter-min">Min. discount</label>
+    <select id="filter-min">
+      <option value="">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </div>
+  <div class="control">
+    <label for="filter-verdict">Verdict</label>
+    <select id="filter-verdict">
+      <option value="">All verdicts</option>
+      <option value="NEW LOW">NEW LOW</option>
+      <option value="STRONG">STRONG</option>
+      <option value="ROUTINE">ROUTINE</option>
+    </select>
+  </div>
+  <div class="control">
+    <label for="sort">Sort by</label>
+    <select id="sort">
+      <option value="discount">Biggest discount</option>
+      <option value="save">Biggest saving ($)</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+    </select>
+  </div>
+  <button id="clear-filters" type="button">Clear</button>
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+</section>
+
+<main id="app">
+  <p class="loading">Loading the checked deals…</p>
+</main>
+
+<footer class="site-footer">
+  <h2>How the prices were checked</h2>
+  <p>Every deal on this page was checked on <strong>28 November 2026</strong> (morning, WIB) against the store's own product page, or against a deals source that names the store and the price. The sale price and the usual price are shown side by side on each card, so the discount can be checked by subtraction. Each deal page names its source and quotes the evidence the price was read from, with the exact time it was checked.</p>
+  <p>Verdicts: <strong>NEW LOW</strong> means the lowest price found for that product in our checks; <strong>STRONG</strong> means a deep cut from the usual price; <strong>ROUTINE</strong> means a genuine but modest discount. Prices change during Black Friday week — the store link on each deal is the place to confirm the live price before buying.</p>
+  <p>Stores covered: Amazon, Best Buy, Newegg, Target and Walmart. Friday Verdict is an independent deal finder and is not affiliated with any of those stores.</p>
+</footer>
+</body>
+</html>
