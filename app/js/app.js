@@ -52,6 +52,16 @@ const ICONS = {
     '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 9 13 3M13 3h-3M13 3v3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
   Console:
     '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="5" width="14" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 7v3M3.5 8.5h3M11 8h.01M12.5 9.5h.01" stroke="currentColor" stroke-width="1.4"/></svg>',
+  Fashion:
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 2 4l1.5 2L5 5.5V14h6V5.5l1.5.5L14 4 10 2a2 2 0 0 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  Toys:
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="8" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="8" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="5.5" y="3" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  'Video Games':
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="4" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 7.5 9 8.5l-2.5 1z" fill="currentColor"/><path d="M11 7h.01M12.5 9h.01" stroke="currentColor" stroke-width="1.4"/></svg>',
+  Beauty:
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v2M5 6h6l-.7 8H5.7z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 4h3" stroke="currentColor" stroke-width="1.4"/></svg>',
+  Home:
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 9V6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 10v3M12 10v3M4 13h8" stroke="currentColor" stroke-width="1.4"/></svg>',
 };
 
 export function categoryIcon(category) {
@@ -443,8 +453,8 @@ async function boot() {
   try {
     // The checked deals live in one file per store, exactly as the
     // researchers wrote them. Load them all, drop the one Shark vacuum
-    // (wal-vac-01) that was set aside when the 47-deal list was settled,
-    // and order by biggest discount first so the list matches the order
+    // (wal-vac-01) that was set aside when the list was settled, and
+    // order by biggest discount first so the list matches the order
     // the site has always shown.
     const stores = ['amazon', 'bestbuy', 'newegg', 'target', 'walmart'];
     const loaded = await Promise.all(
